@@ -2,6 +2,8 @@
 
 ![snake](https://raw.githubusercontent.com/jerry-yyy/jerry-yyy/output/github-contribution-grid-snake.svg)
 
+![GitHub 3D 贡献图](./profile-3d-contrib/profile-gitblock.svg)
+
 <!--
 **jerry-yyy/jerry-yyy** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
