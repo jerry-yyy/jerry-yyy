@@ -1,9 +1,9 @@
-<p align="left">
-  <img src="./profile-left.svg" width="49%" align="top" alt="Jerry · GitHub Metrics, Most Used Languages & Tech Stack" />
+<p align="center">
+  <img src="./profile-left.svg" width="405" align="top" alt="Jerry · GitHub Metrics, Most Used Languages & Tech Stack" />
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./profile-right-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./profile-right.svg" />
-    <img src="./profile-right.svg" width="49%" align="top" alt="INTP-A Personality, Contributions Calendar & Suggested Tracks" />
+    <img src="./profile-right.svg" width="405" align="top" alt="INTP-A Personality, Contributions Calendar & Suggested Tracks" />
   </picture>
 </p>
 
