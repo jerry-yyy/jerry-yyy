@@ -232,15 +232,18 @@ def render_half_gauges(profile: dict, avatar: tuple[str, float, float] | None) -
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate 16Personalities SVG card.")
-    parser.add_argument("--style", choices=["bars", "gauges"], default="bars")
+    parser.add_argument("--style", choices=["bars", "gauges"], default="gauges")
     parser.add_argument("--output", default="profile-16personalities.svg")
+    parser.add_argument("--avatar-svg", default=None, help="Path to a local static or animated avatar SVG")
     parser.add_argument("--avatar-from-svg", default=None, help="Reuse embedded avatar from an existing SVG offline")
     parser.add_argument("--no-avatar", action="store_true")
     args = parser.parse_args()
 
     avatar = None
     if not args.no_avatar:
-        if args.avatar_from_svg:
+        if args.avatar_svg:
+            avatar = extract_inner_svg(Path(args.avatar_svg).read_text(encoding="utf-8"))
+        elif args.avatar_from_svg:
             avatar = extract_avatar_from_existing(Path(args.avatar_from_svg))
         if avatar is None and DEFAULT_PROFILE.get("avatar_url"):
             avatar = extract_inner_svg(fetch_text(DEFAULT_PROFILE["avatar_url"]))
