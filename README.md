@@ -1,4 +1,11 @@
-![Python、PyTorch、scikit-learn、R、MySQL、Swift、C、HTML、CSS、JavaScript、Git、Linux、Docker、LaTeX](https://skillicons.dev/icons?i=py,pytorch,sklearn,r,mysql,swift,c,html,css,js,git,linux,docker,latex&perline=7)
+| 类别 | 技术栈 |
+| --- | --- |
+| 编程语言 | ![Python、R、Swift、C](https://skillicons.dev/icons?i=py,r,swift,c) |
+| 机器学习 | ![PyTorch、scikit-learn](https://skillicons.dev/icons?i=pytorch,sklearn) |
+| 前端 | ![HTML、CSS、JavaScript](https://skillicons.dev/icons?i=html,css,js) |
+| 数据库 | ![MySQL](https://skillicons.dev/icons?i=mysql) |
+| 开发工具 | ![Git、Linux、Docker](https://skillicons.dev/icons?i=git,linux,docker) |
+| 文档排版 | ![LaTeX](https://skillicons.dev/icons?i=latex) |
 
 ![snake](https://raw.githubusercontent.com/jerry-yyy/jerry-yyy/output/github-contribution-grid-snake.svg)
 
