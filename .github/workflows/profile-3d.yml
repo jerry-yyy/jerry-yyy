@@ -18,6 +18,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           USERNAME: ${{ github.repository_owner }}
+      - name: Generate Dark Mode Gitblock SVG
+        run: python3 scripts/theme_gitblock.py
+      - name: Compose profile columns
+        run: python3 scripts/compose_columns.py
       - name: Commit & Push
         run: |
           git config user.name github-actions

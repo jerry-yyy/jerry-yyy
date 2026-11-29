@@ -1,0 +1,39 @@
+name: GitHub-Profile-Metrics
+
+on:
+  schedule: # 02:15 CST == 18:15 UTC (staggered after profile-3d.yml)
+    - cron: "15 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: generate-profile-metrics
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate profile-metrics.svg and profile-languages.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python3 scripts/generate_metrics.py --output profile-metrics.svg --languages-output profile-languages.svg --stats-json profile-3d-contrib/metrics.json
+      - name: Sync streak stats into Lego 3D SVGs
+        run: python3 scripts/theme_gitblock.py
+      - name: Generate profile-music.svg
+        run: python3 scripts/generate_music.py --output profile-music.svg
+      - name: Compose profile columns
+        run: python3 scripts/compose_columns.py
+      - name: Commit & Push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add profile-metrics.svg profile-languages.svg profile-music.svg profile-left.svg profile-right.svg profile-right-dark.svg profile-3d-contrib/metrics.json profile-3d-contrib/profile-gitblock.svg profile-3d-contrib/profile-gitblock-dark.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Update profile SVGs"
+            git push
+          fi

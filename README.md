@@ -1,6 +1,11 @@
-![Python、R、Swift、C、PyTorch、scikit-learn、MySQL、HTML、CSS、JavaScript、Git、Linux、Docker、LaTeX](https://skillicons.dev/icons?i=py,r,swift,c,pytorch,sklearn,mysql,html,css,js,git,linux,docker,latex&perline=7)
-
-![GitHub 3D 贡献图](./profile-3d-contrib/profile-gitblock.svg)
+<p align="left">
+  <img src="./profile-left.svg" width="49%" align="top" alt="Jerry · GitHub Metrics, Most Used Languages & Tech Stack" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile-right-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./profile-right.svg" />
+    <img src="./profile-right.svg" width="49%" align="top" alt="INTP-A Personality, Contributions Calendar & Suggested Tracks" />
+  </picture>
+</p>
 
 <!--
 **jerry-yyy/jerry-yyy** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
