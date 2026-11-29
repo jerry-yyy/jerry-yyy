@@ -1,4 +1,4 @@
-![Python、PyTorch、scikit-learn、Swift、C、MySQL、HTML、CSS、JavaScript、R、Docker、Git、Linux、LaTeX](https://skillicons.dev/icons?i=py,pytorch,sklearn,swift,c,mysql,html,css,js,r,docker,git,linux,latex&perline=7)
+![Python、PyTorch、scikit-learn、R、MySQL、Swift、C、HTML、CSS、JavaScript、Git、Linux、Docker、LaTeX](https://skillicons.dev/icons?i=py,pytorch,sklearn,r,mysql,swift,c,html,css,js,git,linux,docker,latex&perline=7)
 
 ![snake](https://raw.githubusercontent.com/jerry-yyy/jerry-yyy/output/github-contribution-grid-snake.svg)
 
