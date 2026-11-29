@@ -1,3 +1,5 @@
+![Python、PyTorch、scikit-learn、Swift、C、MySQL、HTML、CSS、JavaScript](https://skillicons.dev/icons?i=py,pytorch,sklearn,swift,c,mysql,html,css,js)
+
 ![snake](https://raw.githubusercontent.com/jerry-yyy/jerry-yyy/output/github-contribution-grid-snake.svg)
 
 ![GitHub 3D 贡献图](./profile-3d-contrib/profile-gitblock.svg)
