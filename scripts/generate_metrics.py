@@ -373,8 +373,23 @@ def render_metrics_svg(data: dict[str, Any]) -> str:
     return "\n".join(parts)
 
 
+def _est_lang_cell_width(name: str, pct_str: str) -> float:
+    """Estimate pixel width of '<dot> <name> <pct>' at 11.5px system sans-serif."""
+    w = 13.0  # 8px dot + 5px gap
+    for ch in f"{name} {pct_str}":
+        if ch in "ilIjtf r1.,":
+            w += 4.2
+        elif ch in "WMmw%":
+            w += 10.0
+        elif ch.isupper() or ch.isdigit():
+            w += 7.6
+        else:
+            w += 6.6
+    return w
+
+
 def render_languages_svg(data: dict[str, Any]) -> str:
-    """Compact half-width 480x104 Most used languages card (fits above Tech stack on left column)."""
+    """Compact half-width 480x104 Most used languages card with collision-free dynamic columns."""
     width = 480
     height = 104
     blue = "#2f81f7"
@@ -415,23 +430,55 @@ def render_languages_svg(data: dict[str, Any]) -> str:
             cur_x += seg_w
     parts.append("</g>")
 
-    # 3 columns x 2 rows with generous center column for "Jupyter Notebook"
-    col_xs = [16, 148, 326]
-    row_ys = [58, 78]
-    for idx, lang in enumerate(langs[:6]):
-        cx = col_xs[idx % 3]
-        ry = row_ys[idx // 3]
-        name = lang["name"]
-        pct_str = f"{lang['pct']:.1f}%"
-        parts.append(
-            f'<circle cx="{cx + 4}" cy="{ry - 3.5}" r="4" '
-            f'fill="{html.escape(lang["color"], quote=True)}"/>'
-        )
-        parts.append(
-            f'<text x="{cx + 13}" y="{ry}" class="lang-name">'
-            f'{html.escape(name)} '
-            f'<tspan class="lang-pct">{pct_str}</tspan></text>'
-        )
+    # Dynamically compute 3 column x-positions so long names (e.g. Jupyter Notebook) never overlap
+    shown = [
+        {"name": l["name"], "pct_str": f"{l['pct']:.1f}%", "color": l["color"]}
+        for l in langs[:6]
+    ]
+    n_cols = min(3, len(shown))
+    if n_cols > 0:
+        min_gap = 14.0
+        max_total = bar_w - min_gap * max(0, n_cols - 1)
+
+        def calc_col_widths() -> list[float]:
+            widths = [0.0] * n_cols
+            for idx, item in enumerate(shown):
+                c = idx % n_cols
+                widths[c] = max(widths[c], _est_lang_cell_width(item["name"], item["pct_str"]))
+            return widths
+
+        col_w = calc_col_widths()
+        # Gracefully trim only if 3 ultra-long names ever exceed usable width
+        while sum(col_w) > max_total:
+            widest_c = max(range(n_cols), key=lambda c: col_w[c])
+            trimmed = False
+            for idx, item in enumerate(shown):
+                if idx % n_cols == widest_c and len(item["name"]) > 8:
+                    base = item["name"].rstrip("…")
+                    item["name"] = base[:-1].rstrip() + "…"
+                    trimmed = True
+            if not trimmed:
+                break
+            col_w = calc_col_widths()
+
+        gap = (bar_w - sum(col_w)) / max(1, n_cols - 1) if n_cols > 1 else 0.0
+        col_xs = [bar_x]
+        for c in range(1, n_cols):
+            col_xs.append(col_xs[-1] + col_w[c - 1] + gap)
+
+        row_ys = [58, 78]
+        for idx, item in enumerate(shown):
+            cx = col_xs[idx % n_cols]
+            ry = row_ys[idx // n_cols]
+            parts.append(
+                f'<circle cx="{cx + 4:.1f}" cy="{ry - 3.5:.1f}" r="4" '
+                f'fill="{html.escape(item["color"], quote=True)}"/>'
+            )
+            parts.append(
+                f'<text x="{cx + 13:.1f}" y="{ry}" class="lang-name">'
+                f'{html.escape(item["name"])} '
+                f'<tspan class="lang-pct">{item["pct_str"]}</tspan></text>'
+            )
 
     parts.append("</svg>\n")
     return "\n".join(parts)
