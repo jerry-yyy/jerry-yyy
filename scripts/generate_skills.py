@@ -15,7 +15,7 @@ DEFAULT_ICONS = "py,r,swift,c,pytorch,sklearn,mysql,html,css,js,git,linux,docker
 
 def fetch_skillicons_svg(icons: str, perline: int, theme: str) -> str:
     url = f"https://skillicons.dev/icons?i={icons}&perline={perline}&theme={theme}"
-    req = urllib.request.Request(url, headers={"User-Agent": "jerry-yyy-profile-skills"})
+    req = urllib.request.Request(url, headers={"User-Agent": "pussinbits-profile-skills"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             return resp.read().decode("utf-8")

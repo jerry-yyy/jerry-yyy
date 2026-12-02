@@ -37,7 +37,7 @@ MONO_STACK = 'ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospac
 
 
 def fetch_text(url: str) -> str:
-    req = urllib.request.Request(url, headers={"User-Agent": "jerry-yyy-profile-16p"})
+    req = urllib.request.Request(url, headers={"User-Agent": "pussinbits-profile-16p"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             return resp.read().decode("utf-8")

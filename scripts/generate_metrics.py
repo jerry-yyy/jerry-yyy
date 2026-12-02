@@ -114,7 +114,7 @@ def resolve_token(explicit: str | None) -> str | None:
 
 def http_json(url: str, token: str | None = None, payload: dict | None = None) -> dict[str, Any]:
     headers = {
-        "User-Agent": "jerry-yyy-profile-metrics",
+        "User-Agent": "pussinbits-profile-metrics",
         "Accept": "application/vnd.github+json",
     }
     if token:
@@ -131,7 +131,7 @@ def fetch_avatar_data_uri(url: str) -> str | None:
     if not url:
         return None
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "jerry-yyy-profile-metrics"})
+        req = urllib.request.Request(url, headers={"User-Agent": "pussinbits-profile-metrics"})
         with urllib.request.urlopen(req, timeout=15) as resp:
             ctype = resp.headers.get("Content-Type", "image/png").split(";")[0].strip()
             raw = resp.read()
@@ -486,7 +486,7 @@ def render_languages_svg(data: dict[str, Any]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate custom GitHub profile metrics SVGs.")
-    parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME", "jerry-yyy"))
+    parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME", "pussinbits"))
     parser.add_argument("--output", default="profile-metrics.svg")
     parser.add_argument("--languages-output", default="profile-languages.svg")
     parser.add_argument("--stats-json", default="profile-3d-contrib/metrics.json")

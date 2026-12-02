@@ -28,7 +28,7 @@ PLAY_OCTICON_PATH = (
 
 
 def fetch_bytes(url: str) -> tuple[bytes, str]:
-    req = urllib.request.Request(url, headers={"User-Agent": "jerry-yyy-profile-music"})
+    req = urllib.request.Request(url, headers={"User-Agent": "pussinbits-profile-music"})
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
             ctype = resp.headers.get("Content-Type", "application/octet-stream").split(";")[0].strip()
